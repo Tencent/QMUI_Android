@@ -16,6 +16,7 @@ android {
     defaultConfig {
         minSdk = Dep.minSdk
         targetSdk = Dep.targetSdk
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -42,4 +43,6 @@ dependencies {
     api(Dep.AndroidX.swiperefreshlayout)
 
     api(Dep.MaterialDesign.material)
+
+    androidTestImplementation("androidx.test:runner:1.4.0")
 }

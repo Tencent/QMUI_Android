@@ -635,15 +635,16 @@ public class    QMUILayoutHelper implements IQMUILayout {
         return widthMeasureSpec;
     }
 
+    /** Caps the height independently of any width limit. */
     public int getMeasuredHeightSpec(int heightMeasureSpec) {
         if (mHeightLimit > 0) {
             int size = View.MeasureSpec.getSize(heightMeasureSpec);
             if (size > mHeightLimit) {
                 int mode = View.MeasureSpec.getMode(heightMeasureSpec);
                 if (mode == View.MeasureSpec.AT_MOST) {
-                    heightMeasureSpec = View.MeasureSpec.makeMeasureSpec(mWidthLimit, View.MeasureSpec.AT_MOST);
+                    heightMeasureSpec = View.MeasureSpec.makeMeasureSpec(mHeightLimit, View.MeasureSpec.AT_MOST);
                 } else {
-                    heightMeasureSpec = View.MeasureSpec.makeMeasureSpec(mWidthLimit, View.MeasureSpec.EXACTLY);
+                    heightMeasureSpec = View.MeasureSpec.makeMeasureSpec(mHeightLimit, View.MeasureSpec.EXACTLY);
                 }
             }
         }
